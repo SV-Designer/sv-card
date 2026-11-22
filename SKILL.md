@@ -6,8 +6,6 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/card_helper.sh *)
 
 # SV 名片自動化製作
 
-> 🔧 **要「改」這支 skill（不是用它）之前**：先 `cd ~/Claude/Skills/正本/sv-card`，同夾的 `CLAUDE.md` 會自動載入——三層架構、發版怎麼跑、刻意狀態與紅線都在那。**那份不會發版出去**（已寫進 `.gitignore`）。
-
 > 本 skill 是 SOP 的「執行手冊」精簡版。完整原理、已知問題、設計理由見 [`SOP.md`](${CLAUDE_SKILL_DIR}/docs/SOP.md)。**首次使用前必須跑 `install.sh`**（在 repo 根目錄）：建 symlink、檢查依賴、寫入使用者偏好設定。
 
 > 📁 **路徑約定**：本 skill 資料夾＝`${CLAUDE_SKILL_DIR}`。`docs/*.md` 裡寫的 `<SKILL_DIR>` 都代表這個路徑，照著換掉再執行（docs 不會自動替換）。
@@ -28,7 +26,8 @@ TW 街聲／中子BVI／台灣中子三種已納入自動化白名單：全自�
 
 收到觸發後，第一句**必須逐字**回覆（說完**不等使用者確認**，立即執行下方流程）：
 
-> **好的，準備開始！請完全關閉 illustrator (⌘Q)**
+> **下一步**：
+> 1. 好的，準備開始！請完全關閉 illustrator (⌘Q)
 
 ## 📋 PDF 萃取規則（雙重檢核）
 
@@ -108,7 +107,12 @@ $.evalFile("${CLAUDE_SKILL_DIR}/scripts/place_qr.jsx");
 
 ### Step 6：🛑 GATE — 問使用者「請確認資訊無誤」
 
-這是整個流程**唯一**的詢問點。Claude 用此句提示使用者：**👀 請檢查名片內容是否無誤，回 OK 跑收尾**。使用者切到 Illustrator 檢查，回覆 OK 後才繼續 Step 7。
+這是整個流程**唯一**的詢問點。Claude 用此句提示使用者（回覆第一行）：
+
+> **下一步**：
+> 1. 👀 請檢查名片內容是否無誤，回 OK 跑收尾
+
+使用者切到 Illustrator 檢查，回覆 OK 後才繼續 Step 7。
 
 ### Step 7：清殘留 + 存原檔 + 外框化 + 存 OL（mcp__illustrator__run）
 ```javascript
@@ -133,11 +137,11 @@ ${CLAUDE_SKILL_DIR}/scripts/card_helper.sh finalize "$DEST_DIR" "$BASENAME"
 - `{無空格英文名}.vcf`（vCard — Step 9 已自動上傳到 `drive.streetvoice.com/vcard/`，覆蓋同名舊檔）
 - `QR Code.svg`（QR 原檔）、`簽呈編號-{表單號}.pdf`（簽呈備份，Step 1.5 裁掉表單註釋以下）
 
-中子 BVI 版 4 個檔案（無 vCard / QR）→ 見 [`docs/branch-neutron.md`](${CLAUDE_SKILL_DIR}/docs/branch-neutron.md)。收尾時把 upload-vcard 印出的「vCard 已上傳 server」+ 公開 URL 轉達給使用者。
+中子 BVI 版 4 個檔案（無 vCard / QR）→ 見 [`docs/branch-neutron.md`](${CLAUDE_SKILL_DIR}/docs/branch-neutron.md)。收尾時把 upload-vcard 印出的「vCard 已上傳 server」+ 公開 URL 轉達給使用者。交付前派 `verifier` 核對產出檔（附簽呈欄位、各產出檔路徑）。
 
 ## ⚠️ 關鍵注意事項
 
-1. **Illustrator 必須冷啟動** — 已運行時 `open` 可能被歡迎頁攔截，這就是為什麼第一句要說「請確保為關閉狀態」
+1. **Illustrator 必須冷啟動** — 已運行時 `open` 可能被歡迎頁攔截，這就是為什麼第一句要說「請完全關閉 illustrator (⌘Q)」
 2. **中文路徑會 8700 cancel** — 一律先存 /tmp 再 mv（card_helper.sh save-* 已封裝）
 3. **CMYK 文件下 QR 必須用 CMYKColor 直接賦值** — RGBColor 會被自動轉成 rich black (75,71,68,34) 偏藍紫（place_qr.jsx 已處理）
 4. **PH_QRCODE placeholder 必須存在** — 模板已預先命名好；若使用者改過模板要先確認還在
@@ -148,10 +152,10 @@ ${CLAUDE_SKILL_DIR}/scripts/card_helper.sh finalize "$DEST_DIR" "$BASENAME"
 |---|---|
 | 模板 .ai ×4：TW 有手機（預設，`20260930-名片模版_TW 街聲.ai`）／TW 無手機（簽呈無手機時自動選用，`20260930-名片模版_TW 街聲（無手機）.ai`）／中子BVI（`20260930-名片模版_中子BVI.ai`）／台灣中子（`20260824-名片模版_台灣中子.ai`）| `${CLAUDE_SKILL_DIR}/templates/` |
 | Bash 操作合集 | `${CLAUDE_SKILL_DIR}/scripts/card_helper.sh` |
-| vCard + QR + 預處理／簽呈 PDF 備份裁切 | `scripts/make_card_artifacts.py`／`backup_signoff_pdf.py` |
-| 欄位替換／QR 置入／GATE 後收尾 | `scripts/replace_fields.jsx`／`place_qr.jsx`／`finalize.jsx` |
-| **模板維護（改完模板才用，做名片流程不會用到）** | `scripts/check_templates.sh`（開 Illustrator 讀出模板全部文字，跟 `scripts/templates_allowlist.txt` 白名單比對——`.ai` 文字在壓縮區塊裡，grep 掃不到，這是唯一看得見的方法）／`scripts/normalize_template.sh`（等長二進位清掉 `%%For` 帳號名與 `OpenToView` 視窗座標，避免帳號外流與 git 雜訊）|
-| PDF 欄位對照＋必看項／中子分支／Step 9 分支／首次流程 | `docs/pdf-extract.md`／`branch-neutron.md`／`upload-vcard.md`／`first-run.md` |
+| vCard + QR + 預處理／簽呈 PDF 備份裁切 | `${CLAUDE_SKILL_DIR}/scripts/make_card_artifacts.py`／`backup_signoff_pdf.py` |
+| 欄位替換／QR 置入／GATE 後收尾 | `${CLAUDE_SKILL_DIR}/scripts/replace_fields.jsx`／`place_qr.jsx`／`finalize.jsx` |
+| **模板維護（改完模板才用，做名片流程不會用到）** | `${CLAUDE_SKILL_DIR}/scripts/check_templates.sh`（開 Illustrator 讀出模板全部文字，跟 `${CLAUDE_SKILL_DIR}/scripts/templates_allowlist.txt` 白名單比對——`.ai` 文字在壓縮區塊裡，grep 掃不到，這是唯一看得見的方法）／`${CLAUDE_SKILL_DIR}/scripts/normalize_template.sh`（等長二進位清掉 `%%For` 帳號名與 `OpenToView` 視窗座標，避免帳號外流與 git 雜訊）|
+| PDF 欄位對照＋必看項／中子分支／Step 9 分支／首次流程 | `${CLAUDE_SKILL_DIR}/docs/pdf-extract.md`／`branch-neutron.md`／`upload-vcard.md`／`first-run.md` |
 | 詳細 SOP（含已知問題深度說明）| `${CLAUDE_SKILL_DIR}/docs/SOP.md` |
 | Illustrator MCP server | 依使用者安裝位置（install.sh 會偵測；常見 `~/mcp-servers/illustrator-mcp-server/`）|
 | 使用者偏好設定 | `~/.config/sv-card/env`（install.sh 寫入；可覆寫 SV_OUTPUT_BASE、SV_TEMPLATE）|

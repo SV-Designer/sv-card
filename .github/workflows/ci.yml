@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 env:
-  # 預先 opt-in Node.js 24（2026-06-02 後 GitHub Actions 強迫升級）
+  # 預先 opt-in Node.js 24（GitHub Actions 會強迫升級）
   # 避免 actions/checkout@v4 + actions/setup-python@v5 用 Node 20 的 deprecation 上線後出問題
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 

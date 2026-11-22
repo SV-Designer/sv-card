@@ -1,7 +1,6 @@
 # SV_名片自動化製作 SOP
 
 > StreetVoice 名片自動化製作標準作業流程
-> 建立日期：2026-05-22
 > 適用範圍：StreetVoice TW 街聲版名片（一般名片）
 > 依賴：Adobe Illustrator + Claude Code + spencerhhubert/illustrator-mcp-server
 
@@ -14,7 +13,7 @@
 > **版型一律依簽呈欄位判斷，不靠觸發語指定**（v0.20.0 行為變更：已移除「做 SV 名片／做中子名片／做台灣中子名片」等指定版型的觸發語，以及「觸發語版型 vs 簽呈版型交叉檢核」保險機制）。詳見 [`SKILL.md`](../skill/SKILL.md) 「觸發 + 版型路由」段。
 
 **Claude 收到後必須做的第一件事**：
-- 第一句話**逐字**回覆：「**好的，準備開始！請完全關閉 illustrator (⌘Q)**」
+- 第一句話**逐字**照 SKILL.md〈第一句話〉回覆（「**下一步**：」＋「好的，準備開始！請完全關閉 illustrator (⌘Q)」）
 - 然後**不等使用者確認**，立即依下面流程全自動執行直到 Step 11
 
 Claude 自動依序：
@@ -595,8 +594,8 @@ finalize.jsx 內部行為：
 
 - [x] ~~中子 BVI 版~~（v0.10.0 完成 + v0.10.1 補強；**v0.14.0 納入自動化白名單**）— 模板 `templates/20260930-名片模版_中子BVI.ai`，`--template-type zhongzi-bvi --company {bvi|wenhua}` 走簡化分支（跳過 vCard / QR / 上傳，輸出 4 個檔案，路徑依公司分流）。**已畢業 → 全自動同 TW，僅 Step 6 GATE 需確認。**
 - [x] ~~台灣中子版~~（v0.12.0 完成；**v0.14.0 通過 2 次測試納入自動化白名單**）— 模板 `templates/20260824-名片模版_台灣中子.ai`，`--template-type zhongzi-taiwan`（單一公司，不需 `--company`）走中子簡化分支，輸出至 `~/Documents/名片/台灣中子`。skip 判斷由 `== zhongzi-bvi` 泛化為 `!= tw`（card_helper.sh + finalize.jsx）。**已畢業 → 全自動同 TW，僅 Step 6 GATE 需確認。**
-- ~~**中子版 — 無手機版**~~（2026-06-12 使用者拍板**暫不做**，未來真有無手機中子簽呈會再主動提出）
-- ~~CN / EN / Legacy 版~~（2026-06-12 使用者拍板**不做、完全忽略**，自此不列入待辦）
+- ~~**中子版 — 無手機版**~~（使用者拍板**暫不做**，未來真有無手機中子簽呈會再主動提出）
+- ~~CN / EN / Legacy 版~~（使用者拍板**不做、完全忽略**，不列入待辦）
 
 ### ❌ 已評估不做（ROI 低）
 
