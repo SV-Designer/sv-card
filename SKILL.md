@@ -137,8 +137,7 @@ ${CLAUDE_SKILL_DIR}/scripts/card_helper.sh finalize "$DEST_DIR" "$BASENAME"
 - `{無空格英文名}.vcf`（vCard — Step 9 已自動上傳到 `drive.streetvoice.com/vcard/`，覆蓋同名舊檔）
 - `QR Code.svg`（QR 原檔）、`簽呈編號-{表單號}.pdf`（簽呈備份，Step 1.5 裁掉表單註釋以下）
 
-中子 BVI 版 4 個檔案（無 vCard / QR）→ 見 [`docs/branch-neutron.md`](${CLAUDE_SKILL_DIR}/docs/branch-neutron.md)。收尾時把 upload-vcard 印出的「vCard 已上傳 server」+ 公開 URL 轉達給使用者。交付前派 `verifier` 核對產出檔（附簽呈欄位、各產出檔路徑）。
-
+中子 BVI 版 4 個檔案（無 vCard / QR）→ 見 [`docs/branch-neutron.md`](${CLAUDE_SKILL_DIR}/docs/branch-neutron.md)。收尾時把 upload-vcard 印出的「vCard 已上傳 server」+ 公開 URL 轉達給使用者。
 ## ⚠️ 關鍵注意事項
 
 1. **Illustrator 必須冷啟動** — 已運行時 `open` 可能被歡迎頁攔截，這就是為什麼第一句要說「請完全關閉 illustrator (⌘Q)」
