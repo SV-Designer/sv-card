@@ -84,12 +84,26 @@ for f in "${FILES[@]}"; do
 
   after=$(stat -f%z "$f")
   if [ "$before" != "$after" ]; then
-    echo "  🚫 $base 位元組數變了（$before → $after）——已從備份還原，請人工處理"
+    echo "  🚫 $base 位元組數變了（${before} → ${after}）——已從備份還原，請人工處理"
     cp "$BACKUP_DIR/$base."*.bak "$f" 2>/dev/null
     exit 3
   fi
   echo "     → 完成（$after bytes，未變）"
 done
+
+# ③ AI 私有區（zstd 壓縮層）也有一份 %%For，上面的等長取代碰不到 → 交給 normalize_private.py
+PRIV_PY="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/normalize_private.py"
+if [ "$CHECK_ONLY" = 1 ]; then
+  python3 "$PRIV_PY" --check "${FILES[@]}" || NEED=1
+else
+  for f in "${FILES[@]}"; do
+    [ -f "$f" ] || continue
+    python3 "$PRIV_PY" --check "$f" >/dev/null 2>&1 && continue
+    mkdir -p "$BACKUP_DIR"
+    cp "$f" "$BACKUP_DIR/$(basename "$f").$(date +%Y%m%d-%H%M%S).private-bak"
+  done
+  python3 "$PRIV_PY" "${FILES[@]}" || { echo "  🚫 私有區有檔沒處理好（見上方），原檔備份在 $BACKUP_DIR"; exit 3; }
+fi
 
 if [ "$CHECK_ONLY" = 1 ]; then
   [ "$NEED" = 1 ] && { echo "── 有檔案需要正規化，跑一次不帶 --check 即可修 ──"; exit 1; }
