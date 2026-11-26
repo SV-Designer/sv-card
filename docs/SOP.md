@@ -36,7 +36,7 @@ Claude 自動依序：
 ```
 [你]  ① 給 Claude 簽呈 PDF（一句話：「做名片」）
         ↓
-[我]  ② 第一句話：「好的，準備開始！請完全關閉 illustrator (⌘Q)」並直接執行
+[我]  ② 第一句話（照 SKILL.md〈第一句話〉）：「好的，準備開始！請完全關閉 illustrator (⌘Q)」並直接執行
         ↓
 [我]  ③ 讀 PDF → 萃取 6 欄資料
         ↓
@@ -68,7 +68,7 @@ Claude 自動依序：
 ```
 [你]  ① 給 Claude 簽呈 PDF（版型欄位填「中子BVI」）
         ↓
-[我]  ② 第一句話：「好的，準備開始！請完全關閉 illustrator (⌘Q)」
+[我]  ② 第一句話（照 SKILL.md〈第一句話〉）：「好的，準備開始！請完全關閉 illustrator (⌘Q)」
         ↓
 [我]  ③ 讀 PDF → 萃取資料 + 依「公司」欄位推導 --company
        「中子創新（BVI）」→ bvi；「中子文化股份有限公司」→ wenhua
@@ -325,7 +325,7 @@ vCard 與名片**不完全相同**，注意：
 5. 輪詢 osascript（最多 60 秒）直到 activeDocument 就緒
 6. 印出 `BASENAME=...` 和 `DEST_DIR=...` 供後續 Step 7/8 使用
 
-> ⚠️ 若 Illustrator 已運行且停在歡迎頁，`open` 有可能被攔截。腳本會偵測並警告。**建議冷啟動**（觸發後第一句話「請確保 illustator 為關閉狀態」就是要使用者先關掉）。
+> ⚠️ 若 Illustrator 已運行且停在歡迎頁，`open` 有可能被攔截。腳本會偵測並警告。**建議冷啟動**（觸發後第一句話「請完全關閉 illustrator (⌘Q)」就是要使用者先關掉）。
 >
 > 冷啟動實測：Illustrator 啟動 + 載檔 + textFrames 就緒約 1 秒內完成。
 
@@ -423,7 +423,10 @@ app.activeDocument.save();
 
 存檔後，Claude **必須停下來**詢問使用者：
 
-> 「**請確認資訊無誤**」
+> **下一步**：
+> 1. `👀` 請檢查名片內容是否無誤，回 OK 跑收尾
+
+（逐字照 SKILL.md〈Step 6〉）
 
 （可附上資料夾連結或提示使用者切到 Illustrator 目視檢查）
 

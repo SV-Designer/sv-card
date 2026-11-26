@@ -1,6 +1,6 @@
 # PDF 萃取細節：欄位對照表 + Claude 必看項
 
-> 本檔內容自 SKILL.md「📋 PDF 萃取規則」搬出（逐字保留）。雙重檢核主流程見 SKILL.md；本檔是欄位層級的完整對照與停下判斷清單。
+> 本檔內容自 SKILL.md「PDF 萃取規則」搬出（逐字保留）。雙重檢核主流程見 SKILL.md；本檔是欄位層級的完整對照與停下判斷清單。
 
 ## 腳本 JSON 欄位（`scripts/extract_signoff_fields.py`）
 
