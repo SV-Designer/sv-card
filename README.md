@@ -7,7 +7,10 @@ StreetVoice 街聲名片自動化製作：給簽呈 PDF，做出可以送印的�
 | **網站** | 開 https://sv-designer.github.io/sv-card/ ，上傳簽呈，下載名片 | 不用 |
 | **Claude Code** | 說「**做名片**」，把簽呈 PDF 拖進對話框 | 要，見下方〈安裝〉 |
 
-兩種都是同一個網站出圖，簽呈只在你的電腦裡處理。差別是用 Claude Code 會幫你把檔案存好、上傳 vCard；用網站要自己把 vCard 上傳至 Transmit。
+兩種都是同一個網站出圖，差別是：
+
+- **網站**：簽呈只在你的瀏覽器裡處理，不會上傳。vCard 要自己上傳至 Transmit。
+- **Claude Code**：Claude 會讀簽呈內容來核對，幫你把檔案存好、上傳 vCard。
 
 ## 用 Claude Code 做
 
@@ -32,6 +35,7 @@ StreetVoice 街聲名片自動化製作：給簽呈 PDF，做出可以送印的�
 
 1. 安裝 [Node.js](https://nodejs.org) 18 以上，在終端機跑一次 `npx -y playwright install chromium`。
 2. 把這頁網址貼給 Claude Code，說「幫我安裝這個 skill」：https://github.com/SV-Designer/sv-card
+3. 上傳 vCard 要用 Transmit 裡名為 `Streetvoice` 的連線，沒有就先設好。
 
 已經裝過、要更新 → 做完第 1 步，再跟 Claude 說「幫我更新 sv-card」。
 
@@ -66,7 +70,9 @@ StreetVoice 街聲名片自動化製作：給簽呈 PDF，做出可以送印的�
 - （選裝）`uv`（Python 套件管理器）：Illustrator 的連線工具要用，`command -v uv` 確認；沒裝可建議 `brew install uv`
 
 ### 更新（已經裝過的人）
-到 repo 資料夾跑 `git pull`（skill 是捷徑，拉完就生效），確認 Node.js 和背景用的瀏覽器裝好，不用重跑 install.sh。
+到 repo 資料夾跑 `git pull`，確認 Node.js 和背景用的瀏覽器裝好。
+- v0.31.0 以後裝的 → 這樣就生效（skill 是捷徑）。
+- 更早裝的、或不確定 → 再重跑一次 install.sh（舊版的捷徑和權限寫法不同）；一樣先照下面第 2 步徵詢授權。
 
 ### 安裝步驟（idempotent，可重複跑）
 
@@ -90,7 +96,7 @@ StreetVoice 街聲名片自動化製作：給簽呈 PDF，做出可以送印的�
    ```bash
    bash ~/Projects/sv-card/install.sh --yes
    ```
-   `--yes` 模式會使用預設值（輸出 `~/Documents/名片/SV`、模板用 repo 內附範例、`SV_OUTPUT_CONFIRMED=0` 留待首次製作時引導確認）。
+   `--yes` 模式會使用預設值（輸出 `~/Documents/名片`、模板用 repo 內附範例、`SV_OUTPUT_CONFIRMED=0` 留待首次製作時引導確認）。
 
    **裝在哪**（預設全域，多數人用預設即可）：
 

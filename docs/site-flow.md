@@ -1,7 +1,7 @@
 # 用網站做名片（預設流程）
 
 > `<SKILL_DIR>`＝SKILL.md 開頭給的 skill 資料夾路徑，執行前換成實際路徑。這段**不要加引號**；後面的檔案路徑和 `--set` 的值**要加引號**（常有空格）。
-> 網站：https://sv-designer.github.io/sv-card/ 。腳本在背景開一個空白瀏覽器操作它，簽呈只在這台電腦裡處理，不會上傳。
+> 網站：https://sv-designer.github.io/sv-card/ 。腳本在背景開一個空白瀏覽器操作它，簽呈不會上傳到網站。
 
 ## 0. 第一次做：確認名片存放路徑
 跑 `<SKILL_DIR>/scripts/card_helper.sh check-firstrun`：印 `skip-step0` → 直接下一步；印 `run-step0` → 照 [`first-run.md`](first-run.md) 問完再繼續。
