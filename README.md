@@ -1,65 +1,51 @@
 # sv-card
 
-StreetVoice 街聲名片自動化製作。
+StreetVoice 街聲名片自動化製作：給簽呈 PDF，做出可以送印的名片。
 
-兩種用法：
+| 用法 | 怎麼做 | 要裝什麼 |
+|---|---|---|
+| **網站** | 開 https://sv-designer.github.io/sv-card/ ，上傳簽呈，下載名片 | 不用 |
+| **Claude Code** | 說「**做名片**」，把簽呈 PDF 拖進對話框 | 要，見下方〈安裝〉 |
 
-- **網站**：https://sv-designer.github.io/sv-card/ ，上傳簽呈就能下載名片，不用安裝。vCard 要自己上傳至 Transmit。
-- **Claude Code skill**：說「做名片」並附上簽呈 PDF，Claude 會用同一個網站出圖、存好檔，再幫你上傳 vCard。
+兩種都是同一個網站出圖，簽呈只在你的電腦裡處理。差別是用 Claude Code 會幫你把檔案存好、上傳 vCard；用網站要自己把 vCard 上傳至 Transmit。
 
-產出：送印用的 CMYK PDF（字已轉外框）、JPG 預覽、vCard、簽呈備份、可再修改的製作檔。
+## 用 Claude Code 做
 
----
+1. 說「做名片」，附上簽呈 PDF。簽呈有特殊需求時，Claude 會先問你。
+2. Claude 在背景開網站出圖，存進名片資料夾。
+3. **你檢查名片**，要改就直接說，沒問題回 OK。
+4. Claude 上傳 vCard；已經有同名檔會先問你。
 
-# 🐷 懶人包
+| 你會拿到 | 用途 |
+|---|---|
+| `…_CMYK.pdf` | 送印，字已轉外框 |
+| `….jpg` | 預覽 |
+| `….vcf` | vCard（只有 TW 街聲有） |
+| `簽呈編號-….pdf` | 簽呈備份 |
+| `….svcard` | 製作檔，在網站按「匯入舊檔」可以再改 |
 
-> 安裝skill前，請先部屬好您的Claude code。
+檔案在 `~/Documents/名片/`，第一次做時可以改位置。
 
+> 要 `.ai` 檔 → 說「**用 Illustrator 做**」，走原本的 Illustrator 流程（要另外裝 Illustrator）。
 
-## 1. 首次安裝步驟
+## 安裝
 
-**將此頁 URL 貼給 Claude Code 說「幫我安裝這個 skill」。**
+1. 安裝 [Node.js](https://nodejs.org) 18 以上，在終端機跑一次 `npx -y playwright install chromium`。
+2. 把這頁網址貼給 Claude Code，說「幫我安裝這個 skill」：https://github.com/SV-Designer/sv-card
 
-Claude 會自動照進階區的步驟跑完整套，過程中只會跟你確認 1-2 次（重啟 Claude Code 那一步）。
+已經裝過、要更新 → 做完第 1 步，再跟 Claude 說「幫我更新 sv-card」。
 
-> 🔗 URL：https://github.com/SV-Designer/sv-card
-
-完整系統需求清單見下方「進階 → 系統需求」，最低是 **macOS + Node.js + Claude Code**。Illustrator 是選裝，要走「用 Illustrator 做」才需要。
-
-
-## 2. 怎麼用？
-
-**在 Claude Code 說「做名片」，並將簽呈 PDF 拖進對話框。**
-
-> Claude 會讀取簽呈自動判斷版型，若遇特殊案例會停下來問你。
-
-Claude 會自動：
-1. 從簽呈 PDF 萃取你的個人資料
-2. 在背景開名片網站，匯入簽呈
-3. 出圖，存進你的名片資料夾
-4. 停下來問你「**請確認資訊無誤**」← ‼️唯一需要手動的地方‼️
-5. 你確認 OK 後，上傳 vCard 到 server（有同名檔會先問你）
-
-想自己調？開網站按「匯入舊檔」，選資料夾裡的 `.svcard`。
-要 `.ai` 檔？說「用 Illustrator 做」，會走原本的 Illustrator 流程。
-
-完成後交付檔會放在 `~/Documents/名片/SV/{你的中文名}_{英文名}/`（路徑可改，見下方「設定覆寫」）。
-
-
-
-## 3. 問題排解
+## 問題排解
 
 | 狀況 | 怎麼處理 |
 |---|---|
-| 安裝過程卡住 | 直接告訴 Claude 卡在哪一步，它會自己處理 |
-| 出現「找不到背景用的瀏覽器」或「找不到 playwright-core」 | 在終端機跑一次 `npx -y playwright install chromium` |
-| （用 Illustrator 做時）Illustrator 沒開起來 | 第一次跑時 Claude 會說「好的，準備開始！請完全關閉 illustrator (⌘Q)」，先把 Illustrator 關掉（⌘Q）再重觸發 |
-| 簽呈 PDF 資料萃取錯了 | 直接告訴 Claude「職稱應該是 XXX」，它會重做 |
-| 想換名片存放路徑 | 編輯 `~/.config/sv-card/env`，改 `SV_OUTPUT_BASE="你的新路徑"` |
-| 讀簽呈時出現 `No module named 'pdfplumber'` | 通常是 Homebrew 升級了 Python、套件沒跟過去。腳本會自動改找裝齊套件的 Python（含 macOS 內建 `/usr/bin/python3`）；都找不到時跟 Claude 說「幫我補裝 sv-card 的 Python 套件」，或在 `~/.config/sv-card/env` 加 `SV_PYTHON="/你的/python3"` 指定 |
-| 想找以前做過的名片 | 都在 `~/Documents/名片/SV/`（或你自己設的路徑）內，依中文姓名分資料夾 |
+| 找不到背景用的瀏覽器、找不到 playwright-core | 在終端機跑 `npx -y playwright install chromium` |
+| 名片上的字錯了 | 直接跟 Claude 說「職稱應該是 XXX」 |
+| 想換存放位置 | 改 `~/.config/sv-card/env` 的 `SV_OUTPUT_BASE` |
+| `No module named 'pdfplumber'` | 跟 Claude 說「幫我補裝 sv-card 的 Python 套件」 |
+| 用 Illustrator 做時沒開起來 | 先完全關閉 Illustrator（⌘Q）再重來 |
 
-如 Claude 無法正常運作，請截圖 slack 洽產品工程部。
+其他狀況請截圖，用 Slack 找產品工程部。
 
 ---
 
@@ -77,7 +63,10 @@ Claude 會自動：
 - Node.js 18 以上（`node --version` 確認），並跑過一次 `npx -y playwright install chromium`
 - （選裝）Adobe Illustrator CC 2024 以上：要走「用 Illustrator 做」才需要
 - Claude Code **v2.1.310 以上**（`claude --version` 確認；SKILL.md 用了 `${CLAUDE_SKILL_DIR}` 路徑變數，這是實測可用的版本，更舊版未驗證）
-- 已安裝 `uv`（Python 套件管理器）— `command -v uv` 確認；沒裝可建議 `brew install uv`
+- （選裝）`uv`（Python 套件管理器）：Illustrator 的連線工具要用，`command -v uv` 確認；沒裝可建議 `brew install uv`
+
+### 更新（已經裝過的人）
+到 repo 資料夾跑 `git pull`（skill 是捷徑，拉完就生效），確認 Node.js 和背景用的瀏覽器裝好，不用重跑 install.sh。
 
 ### 安裝步驟（idempotent，可重複跑）
 
@@ -88,8 +77,8 @@ Claude 會自動：
 
 2. **🔐 授權驗證 ⏸**：跑 install.sh 前，跟使用者明確徵詢授權：
    > 「我即將安裝 sv-card skill，這會：
-   > 1. clone illustrator-mcp-server 到 `~/mcp-servers/`
-   > 2. 修改你的 `~/.claude.json`（加 MCP server 設定，會先備份）
+   > 1. （有裝 Illustrator 才會）clone illustrator-mcp-server 到 `~/mcp-servers/`
+   > 2. （有裝 Illustrator 才會）修改你的 `~/.claude.json`（加 MCP server 設定，會先備份）
    > 3. 修改你的 `~/.claude/settings.json`（加 sv-card 相關 allow 規則，會先備份）
    > 4. 在 `~/.claude/skills/sv-card/` 建 symlink（或你指定的專案資料夾，見 step 3）、寫 `~/.config/sv-card/env`
    >
@@ -114,7 +103,7 @@ Claude 會自動：
 
 4. **install.sh 內部會做的事**（你不需手動拆解，但需要時可知道）：
    - 檢查 Node.js 和背景用的瀏覽器（缺了只提醒）/ Adobe Illustrator（選裝）/ python3 / `qrcode` 套件（缺 qrcode 會自動 pip install）
-   - 自動跑 `scripts/setup-mcp.sh`：clone `spencerhhubert/illustrator-mcp-server` 到 `~/mcp-servers/`、套 sv-card patch（去掉 Claude activate + 加 600s timeout）、寫入 `~/.claude.json` 的 `mcpServers.illustrator`（會先備份 `.bak`）
+   - 有裝 Illustrator 才會自動跑 `scripts/setup-mcp.sh`：clone `spencerhhubert/illustrator-mcp-server` 到 `~/mcp-servers/`、套 sv-card patch（去掉 Claude activate + 加 600s timeout）、寫入 `~/.claude.json` 的 `mcpServers.illustrator`（會先備份 `.bak`）
    - 在 skill 資料夾（預設 `~/.claude/skills/sv-card/`）建 symlink（SKILL.md / scripts / templates / docs）→ 指回 repo
    - 寫使用者偏好到 `~/.config/sv-card/env`（含 `SV_OUTPUT_CONFIRMED` marker）
    - 寫入 `~/.claude/settings.json` 的 `permissions.allow`：加 sv-card 相關 Bash + `mcp__illustrator__run` 規則，日常做名片不會再被 prompt 中斷
@@ -164,8 +153,8 @@ sv-card/
 - Node.js 18 以上＋Playwright 的 Chromium（預設流程出圖用）
 - （選裝）Adobe Illustrator CC 2024 以上，建議 2026（「用 Illustrator 做」才需要）
 - Python 3.9+
-- [`uv`](https://docs.astral.sh/uv/) — `brew install uv`
-- Claude Code v2.0+
+- （選裝）[`uv`](https://docs.astral.sh/uv/) — `brew install uv`，「用 Illustrator 做」才需要
+- Claude Code v2.1.310 以上
 - Transmit 5+（用於 vCard 上傳；favorite 名為 `Streetvoice`，可由 `SV_TRANSMIT_FAVORITE` env 覆寫）
 
 `qrcode` Python 套件與 `illustrator-mcp-server` 會由 install.sh 自動處理。
@@ -209,7 +198,7 @@ SV_TRANSMIT_REMOTE_DIR="/vcard"
 
 - 執行手冊（精簡）：[`SKILL.md`](SKILL.md)
 - 預設流程：[`docs/site-flow.md`](docs/site-flow.md)
-- 完整 SOP（含已知問題深度說明）：[`docs/SOP.md`](docs/SOP.md)
+- 「用 Illustrator 做」的完整 SOP（含已知問題深度說明）：[`docs/SOP.md`](docs/SOP.md)
 - 變更紀錄：[`CHANGELOG.md`](CHANGELOG.md)
 - 測試說明：[`tests/README.md`](tests/README.md)
 
@@ -226,7 +215,6 @@ bash tests/smoke.sh
 ## 已知限制
 
 - 已支援 TW 街聲版、中子 BVI 版、台灣中子版、經典復刻款 BVI。CN / EN 版尚未支援
-- 以下兩點只跟 Illustrator 流程有關：
-- 中文路徑 saveAs 會 8700 cancel —— 流程用 /tmp 中轉繞過
-- Illustrator 必須冷啟動（已運行時 `open` 可能被歡迎頁攔截）
+- （用 Illustrator 做時）中文路徑 saveAs 會 8700 cancel —— 流程用 /tmp 中轉繞過
+- （用 Illustrator 做時）Illustrator 必須冷啟動（已運行時 `open` 可能被歡迎頁攔截）
 - vCard 上傳走 FTP（密碼存 macOS Keychain，首次跑會 prompt 一次）
