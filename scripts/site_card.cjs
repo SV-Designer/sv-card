@@ -25,6 +25,8 @@ function args(v) {
     if (!b.includes('=') || ![...TEXT, 'name', 'ver', 'company', 'no_qr', 'no_logo', 'form_no'].includes(k)) fail(`不認得的欄位：${b}`);
     if (k === 'ver' && !VERS[x]) fail(`沒有這個版型：${x}（可用 ${Object.keys(VERS).join('、')}）`);
     if (/^no_/.test(k) && !/^[01]$/.test(x)) fail(`${k} 只能寫 1（不放）或 0（要放）`);
+    if (k === 'name' && !/^[\u3400-\u9fff\uf900-\ufaff]{2,4}$/.test(x)) fail('name 只收 2～4 個中文字；其他寫法請分開填 surname（姓）和 given（名）');
+    if (k === 'ext' && !/^#?\d{0,6}$/.test(x)) fail('分機只能是數字');
     if (k === 'form_no' && !/^\d+$/.test(x)) fail('form_no 要是數字');
     set[k] = x;
   }
@@ -62,7 +64,7 @@ async function load(page, file) {
 async function change(page, set) {
   const pick = async (box, txt, why) => { const b = page.locator(`#${box} button`, { hasText: new RegExp(`^${txt.replace(/[()]/g, '\\$&')}$`) }); if (!(await b.count())) fail(why); await b.click(); };
   if (set.ver) await pick('f-ver', VERS[set.ver], '網站上沒有這個版型');
-  if (set.company) { if (await page.locator('#companyBox').isHidden()) fail('這個版型不用選公司'); await pick('f-company', set.company, `網站上沒有這家公司：${set.company}`); }
+  if (set.company) { if (await page.locator('#companyBox').isHidden()) fail('這個版型不用選公司'); await pick('f-company', set.company, `網站上沒有這家公司：${set.company}（要寫全名，可用 ${(await page.locator('#f-company button').allTextContents()).join('、')}）`); }
   if (set.name) { const two = set.name.length === 4 || /^(歐陽|司馬|上官|諸葛|司徒|夏侯|范姜|張簡)/.test(set.name) ? 2 : 1; set = { ...set, surname: set.name.slice(0, two), given: set.name.slice(two) }; }
   // 姓名欄和備註不同人：先按按鈕選，再填字
   const alt = page.locator('[data-fix="name"] button');
@@ -108,6 +110,8 @@ function roots(out) {   // 名片根目錄和各版型的夾子，跟 card_helpe
   return execFileSync('bash', ['-c', sh], { encoding: 'utf8' }).trim().split('\n');
 }
 
+const trash = (from, to) => { try { fs.renameSync(from, to); } catch (e) { if (e.code !== 'EXDEV') throw e; fs.copyFileSync(from, to); fs.unlinkSync(from); } };   // 外接碟要改用複製
+
 // 回傳要問人的事（空的＝沒有）；save＝false 只檢查
 function store(zip, set, out, save) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'svcard-'));
@@ -129,12 +133,14 @@ function store(zip, set, out, save) {
     for (const [from, n] of files) {
       const to = path.join(dir, n), data = fs.readFileSync(from);
       if (fs.existsSync(to) && !fs.readFileSync(to).equals(data)) {   // 內容不同的舊檔移到垃圾桶，救得回來
-        const x = path.extname(n), t = new Date().toISOString().replace(/\D/g, '').slice(0, 17); fs.renameSync(to, path.join(HOME, '.Trash', `${n.slice(0, -x.length)}_${t}${x}`)); moved.push(n);
+        const x = path.extname(n), t = new Date().toISOString().replace(/\D/g, '').slice(0, 17); trash(to, path.join(HOME, '.Trash', `${n.slice(0, -x.length)}_${t}${x}`)); moved.push(n);
       }
       fs.writeFileSync(to, data); done.push(n);
     }
     console.log(`\n【存在】${dir}\n` + done.map((n) => '- ' + path.join(dir, n)).join('\n'));
-    block('同名舊檔已移到垃圾桶', moved); block('資料夾裡本來就有、沒動的檔', fs.readdirSync(dir).filter((n) => !done.includes(n) && !n.startsWith('.')));
+    block('同名舊檔已移到垃圾桶', moved); 
+    const rest = fs.readdirSync(dir).filter((n) => !done.includes(n) && !n.startsWith('.')), old = rest.filter((n) => /^\d{8}-.*\.(pdf|jpg|svcard)$/.test(n) || /^簽呈編號-/.test(n));
+    block('資料夾裡還有舊版（別送錯，問使用者要不要移到垃圾桶）', old); block('資料夾裡本來就有、沒動的檔', rest.filter((n) => !old.includes(n)));
     const v = done.find((n) => n.endsWith('.vcf')); console.log(v ? `\n【vCard】${path.join(dir, v)}（還沒上傳）` : '\n【vCard】這張沒有 QR code，不用上傳');
     return [];
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
@@ -146,7 +152,8 @@ function store(zip, set, out, save) {
     const page = await (await b.newContext({ acceptDownloads: true, viewport: { width: 1440, height: 1000 } })).newPage();
     page.alerts = []; page.on('dialog', (d) => { page.alerts.push(d.message()); d.dismiss().catch(() => {}); });
     const errs = []; page.on('pageerror', (e) => errs.push(e.message));
-    try { await page.goto(URL_, { waitUntil: 'load', timeout: 30000 }); } catch (e) { fail(`網站打不開：${URL_}（請檢查網路）`); }
+    const res = await page.goto(URL_, { waitUntil: 'load', timeout: 30000 }).catch(() => null);
+    if (!res || !res.ok()) fail(`網站打不開：${URL_}（${res ? '網站回應 ' + res.status() : '請檢查網路'}）`);
     await page.waitForSelector('#img[src]', { timeout: 60000 }); await settle(page);
     await load(page, a.file); await change(page, a.set);
     let got = null; const wait = page.waitForEvent('download', { timeout: 90000 }).then((d) => (got = d), () => {});

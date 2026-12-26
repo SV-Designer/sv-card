@@ -30,7 +30,7 @@
 ```bash
 <SKILL_DIR>/scripts/card_helper.sh site make "<簽呈.pdf>" --set "欄位=值"
 ```
-- `--set` 沒有要改就不寫，要改多個就重複：`name`（整個中文姓名）、`en`、`title`、`title_en`、`email`、`mobile`、`ext`、`color`（`C0 M7 Y23 K30` 或 `#33ad37`；簽呈有寫改底色才能用）、`ver`（tw／bvi／taiwan／classic）、`company`、`no_qr=1`、`no_logo=1`（外部夥伴才有）、`form_no`（簽呈表單號）。
+- `--set` 沒有要改就不寫，要改多個就重複：`name`（整個中文姓名，2～4 字；其他寫法分開填 `surname`、`given`）、`en`、`title`、`title_en`、`email`、`mobile`、`ext`、`color`（`C0 M7 Y23 K30` 或 `#33ad37`；簽呈有寫改底色才能用）、`ver`（tw／bvi／taiwan／classic）、`company`（中子各版要選，寫全名：`中子創新有限公司`、`中子文化股份有限公司`；復刻款還有 `台灣中子創新股份有限公司`）、`no_qr=1`、`no_logo=1`（外部夥伴才有）、`form_no`（簽呈表單號）。
 - 簽呈的字讀不出來（中子常見）→ 用 Read 看到的內容全部走 `--set`（含 `form_no`），先請使用者逐欄確認。
 - 出好後自己先用 Read 看一次 JPG：字有沒有對、有沒有壓到。
 - 多份簽呈就一份一份跑。
@@ -51,6 +51,7 @@
 
 要改 → 用資料夾裡的 `.svcard` 重出：`site make "<….svcard>" --set "欄位=值"`（同名舊檔會移到垃圾桶），再回到這一步。
 - 改到姓名或英文名 → 會存到新的資料夾，把這次做的舊夾 `mv` 到 `~/.Trash/`（裡面有別的檔就先問）。
+- 印出「資料夾裡還有舊版」（隔天重出、改過表單號都會）→ 列給使用者，問要不要移到 `~/.Trash/`，免得送錯檔。
 - 使用者想自己改 → 請他開網站按「匯入舊檔」選 `.svcard`，改完按「出圖＋存檔」，把下載的 zip 給你 → `site make "<下載的.zip>"` 重存一次。網站只會下載，不會存進名片資料夾；不重存就會傳到舊的 vCard。
 
 ## 4. 收尾（使用者回 OK 才做）

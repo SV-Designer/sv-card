@@ -54,6 +54,8 @@ fi
 # 預設流程用網站出圖：Node.js ＋ 背景用的瀏覽器（只提醒，不自動裝）
 if ! command -v node >/dev/null 2>&1; then
     echo "  ⚠️  未偵測到 Node.js（預設流程需要）。請先安裝 18 以上：https://nodejs.org"
+elif [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 18 ]; then
+    echo "  ⚠️  Node.js 版本太舊（$(node --version)），請更新到 18 以上：https://nodejs.org"
 elif ! ls -d "$HOME"/.npm/_npx/*/node_modules/playwright-core >/dev/null 2>&1 \
     || ! ls -d "$HOME"/Library/Caches/ms-playwright/chromium* >/dev/null 2>&1; then
     echo "  ⚠️  還沒裝背景用的瀏覽器（預設流程需要）。請跑一次：npx -y playwright install chromium"
@@ -149,6 +151,8 @@ fi
 
 if [ -n "$MCP_HINT" ] && [ "$HAS_MCP_CONFIG" = "1" ]; then
     echo "  ✅ illustrator-mcp-server 已安裝且設定於 $MCP_HINT"
+elif ! ls -d /Applications/Adobe\ Illustrator* >/dev/null 2>&1; then
+    echo "  ℹ️  沒有 Illustrator，跳過它的連線工具（預設流程用不到）"
 else
     if [ -z "$MCP_HINT" ]; then
         echo "  ⚠️  未偵測到 illustrator-mcp-server"
@@ -159,12 +163,12 @@ else
     echo
     if [ "$NON_INTERACTIVE" = "1" ]; then
         echo "  → 自動執行 setup-mcp.sh 安裝 + 設定..."
-        bash "$REPO_DIR/scripts/setup-mcp.sh" --yes
+        bash "$REPO_DIR/scripts/setup-mcp.sh" --yes || echo "  ⚠️  Illustrator 連線工具沒裝好，先繼續（只有「用 Illustrator 做」需要）"
     else
         read -p "  → 現在自動安裝 + 設定 MCP server？[Y/n] " yn
         case "$yn" in
             [Nn]*) echo "  → 跳過。請事後手動執行：bash $REPO_DIR/scripts/setup-mcp.sh" ;;
-            *) bash "$REPO_DIR/scripts/setup-mcp.sh" ;;
+            *) bash "$REPO_DIR/scripts/setup-mcp.sh" || echo "  ⚠️  Illustrator 連線工具沒裝好，先繼續（只有「用 Illustrator 做」需要）" ;;
         esac
     fi
 fi

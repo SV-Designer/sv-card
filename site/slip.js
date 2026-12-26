@@ -82,7 +82,7 @@
   }
   const HUE = '紅|橘|橙|黃|綠|青|藍|靛|紫|粉|棕|褐|灰|黑|白|米|金|銀';
   const SURNAME = '陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周徐蘇葉莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余趙盧梁顏柯翁魏孫戴范方宋鄧杜傅侯曹薛丁卓馬阮董唐溫藍蔣石古紀姚連馮歐程湯田康姜汪白鄒尤巫鐘涂龔嚴韓黎袁金童陸夏柳邵';
-  // 整行只寫顏色名也算：「…色」結尾、或最多幾個字＋顏色字（霧霾藍）；像人名的（陳美紅）不算
+  // 整行只寫顏色名也算：「…色」結尾、或最多幾個字＋顏色字（霧霾藍）；像人名的（王小紅）不算
   const BARE = new RegExp(`^(?:[\\u4e00-\\u9fffA-Za-z ]{1,8}色系?|(?![${SURNAME}][\\u4e00-\\u9fff]{1,2}$)[\\u4e00-\\u9fffA-Za-z ]{0,8}(?:${HUE})|(?:深|淺|淡|暗|亮)[\\u4e00-\\u9fff]{0,2}(?:${HUE})|(?:奶茶|咖啡|卡其|焦糖|珊瑚|橄欖|芥末|酒紅|天藍)|(?:(?:dark|light|deep|pale|forest|navy|sky|royal|olive|dusty|warm|cool)\\s+)+(?:green|blue|red|yellow|orange|purple|pink|brown|gr[ae]y)|navy|beige|burgundy|teal|khaki|ivory|maroon)$`, 'i');
   const NOT_COLOR = /角色|特色|各色|彩色|黑白|單色|原色|出色|字|logo|標誌|圖示|QR/i;
   function colorAsk(ask) {   // 備註有沒有要改底色 → [寫顏色的那幾行, 色碼]；只有描述 → 色碼空白
