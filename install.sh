@@ -3,7 +3,7 @@
 # sv-card 安裝腳本
 #
 # 行為（全部 idempotent，可重複執行）：
-#   1. 檢查必要依賴（Adobe Illustrator, Python3, qrcode / pypdf / pdfplumber 套件）
+#   1. 檢查必要依賴（Node.js＋背景瀏覽器, Python3, Adobe Illustrator（選裝）, qrcode / pypdf / pdfplumber 套件）
 #   2. 提示使用者 illustrator-mcp-server 安裝狀態（不自動裝，因需 Claude Code MCP 設定）
 #   3. 建立 skill 資料夾（預設 ~/.claude/skills/sv-card/）內的 symlink (SKILL.md/scripts/templates/docs)
 #   4. 互動式問使用者偏好（SV_OUTPUT_BASE 等），寫入 ~/.config/sv-card/env
@@ -46,9 +46,19 @@ if [ ! -d "/Applications/Adobe Illustrator 2026" ] \
     && [ ! -d "/Applications/Adobe Illustrator 2025" ] \
     && [ ! -d "/Applications/Adobe Illustrator 2024" ] \
     && ! ls -d /Applications/Adobe\ Illustrator* >/dev/null 2>&1; then
-    echo "  ⚠️  未偵測到 Adobe Illustrator。請先安裝（macOS CC 2024 以上）"
+    echo "  ℹ️  未偵測到 Adobe Illustrator：預設流程用不到；要走「用 Illustrator 做」才需要（macOS CC 2024 以上）"
 else
     echo "  ✅ Adobe Illustrator 已安裝"
+fi
+
+# 預設流程用網站出圖：Node.js ＋ 背景用的瀏覽器（只提醒，不自動裝）
+if ! command -v node >/dev/null 2>&1; then
+    echo "  ⚠️  未偵測到 Node.js（預設流程需要）。請先安裝 18 以上：https://nodejs.org"
+elif ! ls -d "$HOME"/.npm/_npx/*/node_modules/playwright-core >/dev/null 2>&1 \
+    || ! ls -d "$HOME"/Library/Caches/ms-playwright/chromium* >/dev/null 2>&1; then
+    echo "  ⚠️  還沒裝背景用的瀏覽器（預設流程需要）。請跑一次：npx -y playwright install chromium"
+else
+    echo "  ✅ Node.js 和背景用的瀏覽器已安裝"
 fi
 
 # Python3

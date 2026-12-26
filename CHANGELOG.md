@@ -4,6 +4,20 @@
 
 版本號採 [Semantic Versioning](https://semver.org/lang/zh-TW/)：MAJOR.MINOR.PATCH。
 
+## [0.32.0] — 2026-12-27
+
+### Added
+- **名片網站** https://sv-designer.github.io/sv-card/ （原始檔在 `site/`）：上傳簽呈或手動填寫，直接下載送印用的 CMYK PDF（字已轉外框）、JPG、vCard。不用裝任何東西，簽呈只在自己的瀏覽器裡處理。支援 TW 街聲、中子BVI、台灣中子、經典復刻款BVI。
+- `card_helper.sh site read|make`：在背景開網站，自動匯入簽呈、出圖、存進名片資料夾。流程見 `docs/site-flow.md`。
+
+### Changed
+- **「做名片」預設改用網站出圖，不開 Illustrator**。為什麼改：Illustrator 要先關掉重開、中途要點 Dock 圖示才會繼續，而且每個人都得裝好它的連線工具；印刷廠也確認收 PDF。說「用 Illustrator 做」仍走原本的流程。
+- 送印檔從 `OL-….ai` 改成 `…_CMYK.pdf`；預設流程不再產生 `.ai` 和 `QR Code.svg`，改附 `.svcard` 製作檔，匯入網站可以再改。
+- `install.sh`：Illustrator 變成選裝；多檢查 Node.js 和背景用的瀏覽器，缺了只提醒。
+
+### 升級要做的
+- 更新 repo 後，裝 Node.js 18 以上，跑一次 `npx -y playwright install chromium`。做過「做派歌官網圖」「做好丘A4」的人已經裝過了。
+
 ## [0.31.0] — 2026-11-10
 
 ### Fixed

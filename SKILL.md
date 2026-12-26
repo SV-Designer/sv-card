@@ -10,6 +10,15 @@ allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/card_helper.sh *)
 
 > **路徑約定**：本 skill 資料夾＝`${CLAUDE_SKILL_DIR}`。`docs/*.md` 裡寫的 `<SKILL_DIR>` 都代表這個路徑，照著換掉再執行（docs 不會自動替換）。
 
+## 預設：用網站做
+
+> 這段優先於下面所有步驟：「第一句話」、版型路由、非常規簽呈的停下規則，都只在走 Illustrator 時適用。
+
+- 「做名片」一律用網站 https://sv-designer.github.io/sv-card/ 出圖，不開 Illustrator，步驟照 [`docs/site-flow.md`](${CLAUDE_SKILL_DIR}/docs/site-flow.md)。
+- 使用者說「用 Illustrator 做」→ 才走下面的 Step 0–9。
+- 出圖後停下，給 JPG、PDF 路徑，並列出特殊處理；使用者回 OK 才上傳 vCard，有同名檔先問。
+- 網站打不開或缺工具 → 停下回報，不自己安裝，也不自己改走 Illustrator。
+
 ## 觸發 + 版型路由
 
 使用者說「**做名片**」+ 提供簽呈 PDF 即觸發。**版型一律依簽呈欄位判斷，不靠觸發語指定。** 版型決策（單一來源：簽呈欄位）：

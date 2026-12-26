@@ -55,6 +55,10 @@
 #       Claude 比對兩邊不一致 → 停下與使用者確認。
 #       依賴 pdfplumber。
 #
+#   card_helper.sh site read|make <簽呈.pdf|.svcard|.zip> [--set 欄位=值] [--out 資料夾]
+#       預設流程：在背景開名片網站，匯入簽呈、出圖、存進名片根目錄（轉給 site_card.cjs）。
+#       結束碼 0＝做好了｜2＝要先問使用者｜1＝出錯。依賴 Node.js ＋ Playwright 的 Chromium。
+#
 # basename 格式範例：20260527-王小明_Ming Wang
 # dest-folder 格式範例：~/Documents/名片/SV/王小明_Ming Wang
 # sidecar 路徑：/tmp/sv_card_fields.json
@@ -769,8 +773,18 @@ APPLESCRIPT
         exec "$SV_PYTHON" "$SV_CARD_SKILL_DIR/scripts/extract_signoff_fields.py" "$pdf"
         ;;
 
+    site)
+        # 在背景開名片網站出圖（預設流程，見 docs/site-flow.md）；不碰 Illustrator、不會上傳
+        if ! command -v node >/dev/null 2>&1; then
+            echo "ERROR: 沒有 Node.js，請先安裝（https://nodejs.org，18 以上），再跑一次 npx -y playwright install chromium" >&2
+            exit 1
+        fi
+        exec node "$SV_CARD_SKILL_DIR/scripts/site_card.cjs" "$@"
+        ;;
+
     *)
         echo "Usage:" >&2
+        echo "  $0 site read|make <簽呈.pdf|.svcard|.zip> [--set 欄位=值] [--out 資料夾]" >&2
         echo "  $0 check-firstrun" >&2
         echo "  $0 confirm-firstrun <output-path>" >&2
         echo "  $0 init --chinese ... --english ... --surname ... --given ..." >&2

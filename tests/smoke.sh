@@ -69,6 +69,17 @@ for f in scripts/*.py tests/*.py; do
     fi
 done
 
+# ─── Phase 3b: JavaScript syntax（網站＋自動出圖腳本）──────────
+echo
+echo "📋 Phase 3b: JavaScript syntax (node --check)"
+if command -v node >/dev/null 2>&1; then
+    for f in scripts/*.cjs site/*.js; do
+        if node --check "$f" 2>&1; then echo "  ✅ $f"; else echo "  ❌ $f"; fail=1; fi
+    done
+else
+    echo "  ⏭️  Node.js 未安裝"
+fi
+
 # ─── Phase 4: Sidecar JSON schema 驗證 ─────────────────────────
 echo
 echo "📋 Phase 4: Sidecar JSON schema"
