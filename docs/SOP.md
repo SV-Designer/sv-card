@@ -146,7 +146,7 @@ Claude 自動依序：
 > 🎨 **無顏色備註時**：不改色（底色維持黑白範本），出 PNG 時 PIL 合**灰底 K70**（見上方第 2 點）。
 
 **實作已知坑（手動製作）**：
-- **遺失字體 → 文字框鎖死無法編輯（v0.19.0）**：經典款用 `FakePearl-SemiBold` / `rounded-mgenplus-1cp-regular` / `Questrial-Regular`（＋ Noto Sans CJK TC）。**機器沒裝這些字體時，Illustrator 不只跳「遺失字體」，更會鎖住「使用該字體的文字框」無法被 `tf.contents=` 改值** → 自動填值對英文框（Questrial）等直接失效，且看起來像「replaced 成功但畫面沒變」。**解法**：跑 `install.sh`（v0.19.0+ 會自動把 `fonts/` 內字體裝進 `~/Library/Fonts/`），或手動安裝字體包，**裝完務必完全關閉並重開 Illustrator（⌘Q）字體才生效**。字體清單與來源見 repo `fonts/README.txt`。
+- **遺失字體 → 文字框鎖死無法編輯（v0.19.0）**：經典款用 `FakePearl-SemiBold` / `rounded-mgenplus-1c-regular` / `Questrial-Regular`（＋ Noto Sans TC）。**機器沒裝這些字體時，Illustrator 不只跳「遺失字體」，更會鎖住「使用該字體的文字框」無法被 `tf.contents=` 改值** → 自動填值對英文框（Questrial）等直接失效，且看起來像「replaced 成功但畫面沒變」。**解法**：跑 `install.sh`（v0.19.0+ 會自動把 `fonts/` 內字體裝進 `~/Library/Fonts/`），或手動安裝字體包，**裝完務必完全關閉並重開 Illustrator（⌘Q）字體才生效**。字體清單與來源見 repo `fonts/README.txt`。
 - **`MRAP` 錯誤（Error 1200 'MRAP'）**：剛 `tf.contents=...` 填值後立刻設 `characterAttributes` 顏色會報此錯（文字 cache 失效）→ **填值與設色之間 close + 重開文件刷新**（`app.open` 重載）再設色。
 - **易斷線**：文字 `characterAttributes`/`strokeColor` 大量操作會讓 Illustrator 卡 → MCP `Connection closed`。**分小批（每批 ~8 框）+ 每批 saveAs 保進度 + Illustrator 保持前景**（重連用 `/mcp`）。
 - 中文路徑 saveAs 8700 → 先存 `/tmp` 再 bash `mv`。

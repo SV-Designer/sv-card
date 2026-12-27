@@ -235,7 +235,7 @@ fi
 echo
 
 # ─── 2.6 模板字體安裝（v0.19.0+）────────────────────────────────
-# 模板用了非系統內建字體（FakePearl / Mgen+ / Questrial / Noto Sans CJK）。
+# 模板用了非系統內建字體（FakePearl / Mgen+ / Questrial / Noto Sans TC、SC；Noto Sans CJK TC 是罕用字備援）。
 # 缺字會讓 Illustrator 跳「遺失字體」，且「使用遺失字體的文字框無法被腳本編輯」→ 自動化失效。
 # 故安裝時一併把 fonts/ 內字體複製到 ~/Library/Fonts/（idempotent）。
 echo "🔤 安裝名片模板字體（fonts/ → ~/Library/Fonts/）..."

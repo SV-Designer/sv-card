@@ -1,5 +1,5 @@
-Noto Sans CJK TC / SC
-Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/).
+Noto Sans TC / SC, Noto Sans CJK TC
+Copyright © 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/).
 Noto is a trademark of Google Inc.
 
 Questrial

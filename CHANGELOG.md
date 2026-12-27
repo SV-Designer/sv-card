@@ -4,6 +4,20 @@
 
 版本號採 [Semantic Versioning](https://semver.org/lang/zh-TW/)：MAJOR.MINOR.PATCH。
 
+## [0.33.0] — 2026-12-27
+
+### Changed
+- **7 款模板和名片網站的字體，從 Noto Sans CJK TC／SC 換成 Noto Sans TC**（簡體地址用 Noto Sans SC），經典復刻款的 Rounded Mgen+ 1cp 換成 1c。為什麼改：統一用同一套繁中字體，不再混用 CJK 的繁、簡版本。位置、字級、顏色不變。
+- `fonts/`：加入 Noto Sans TC 五種粗細、Noto Sans SC DemiLight、Rounded Mgen+ 1c；拿掉 Noto Sans CJK SC、Noto Sans CJK TC Bold、Rounded Mgen+ 1cp。Noto Sans CJK TC 其他粗細留著，補 Noto Sans TC 沒有的罕用字和簡體字。
+- 模板裡 Noto Sans 文字的語言設成「中文」：設英文時數字會被換成另一組字形，從 PDF 複製會變亂碼。
+
+### 升級要做的
+- 要用 Illustrator 做名片的人：更新後重跑 `install.sh` 裝新字體，再重開 Illustrator。只用網站的不用做任何事。
+- 從 v0.31.0 直接升上來的，也要照 CHANGELOG 裡 v0.32.0 的「升級要做的」裝 Node.js 和背景用的瀏覽器（v0.32.0 沒有單獨出 Release）。
+
+### Fixed
+- 字體包說明叫人雙擊不存在的「安裝字體.command」，改成執行 `install.sh`。
+
 ## [0.32.0] — 2026-12-27
 
 ### Added
