@@ -25,14 +25,14 @@ SV 名片模板字體包
   FakePearl-SemiBold.ttf .............. 經典款
   questrial-regular.ttf .............. 經典款
   rounded-mgenplus-1c-regular.ttf .... 經典款
-  NotoSansTC-Bold.otf ................ 經典款
-  NotoSansTC-Medium.otf .............. 經典款 / 台灣中子
-  NotoSansTC-DemiLight.otf ........... TW街聲 / 無手機 / 中子BVI / 台灣中子
-  NotoSansTC-Regular.otf ............. TW街聲 / 無手機 / 中子BVI / 台灣中子
-  NotoSansTC-Light.otf ............... TW街聲 / 無手機
-  NotoSansSC-DemiLight.otf ........... 中子BVI（只用在簡體地址）
+  NotoSansTC-VariableFont_wght.ttf ... 所有模板（一個檔包含全部粗細）
+  NotoSansSC-VariableFont_wght.ttf ... 中子BVI（只用在簡體地址）
+  NotoSansTC-DemiLight.otf / NotoSansSC-DemiLight.otf ... 現在的模板沒用到；開 v0.33.0 以前的舊名片檔才需要
   NotoSansCJKtc-Light / DemiLight / Regular / Medium.otf ... 模板沒用到；
       Noto Sans TC 沒有的罕用字、簡體字，網站出圖時用這套補，別刪
+
+  ※ 不要同時裝 Noto Sans TC 的分開版（Light、Regular、Medium 等各自一個檔）：
+    在 Illustrator 裡跟可變版同名，會抓錯粗細。裝過 v0.33.0 的人請到「字體簿」移除。
 
   ※ 模板裡的 Noto Sans TC／SC 文字，「字元」面板的語言要設「中文」。
     設成英文，數字會被換成另一組字形，從 PDF 複製或讓程式讀都會變亂碼。
@@ -46,8 +46,8 @@ SV 名片模板字體包
   以下歸屬取自各字型檔內建的 license 欄位（name table nameID 13/14），非二手轉述。
 
   【SIL Open Font License 1.1】→ 全文見同資料夾 OFL.txt
-    Noto Sans TC ............ Google（Bold / Medium / Regular / DemiLight / Light）2.004 版
-    Noto Sans SC ............ Google（DemiLight）2.004 版
+    Noto Sans TC ............ Google（可變字體、DemiLight）2.004 版
+    Noto Sans SC ............ Google（可變字體、DemiLight）2.004 版
     Noto Sans CJK TC ........ Google（Medium / Regular / DemiLight / Light）
     Questrial ............... Google Fonts
     FakePearl（假粉圓體）.... (c) 2020 Chun yu Yao，Reserved Font Name: FakePearl

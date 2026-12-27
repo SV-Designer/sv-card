@@ -235,7 +235,7 @@ fi
 echo
 
 # ─── 2.6 模板字體安裝（v0.19.0+）────────────────────────────────
-# 模板用了非系統內建字體（FakePearl / Mgen+ / Questrial / Noto Sans TC、SC；Noto Sans CJK TC 是罕用字備援）。
+# 模板用了非系統內建字體（FakePearl / Mgen+ / Questrial / Noto Sans TC、SC 可變字體；Noto Sans CJK TC 是罕用字備援）。
 # 缺字會讓 Illustrator 跳「遺失字體」，且「使用遺失字體的文字框無法被腳本編輯」→ 自動化失效。
 # 故安裝時一併把 fonts/ 內字體複製到 ~/Library/Fonts/（idempotent）。
 echo "🔤 安裝名片模板字體（fonts/ → ~/Library/Fonts/）..."
@@ -260,6 +260,14 @@ if ls "$REPO_DIR"/fonts/*.ttf "$REPO_DIR"/fonts/*.otf >/dev/null 2>&1; then
     fi
 else
     echo "  ⚠️  repo fonts/ 內找不到字體檔（請確認 repo 完整 checkout）。" >&2
+fi
+# v0.33.0 裝過的 Noto Sans TC 分開版跟可變版在 Illustrator 裡同名，會抓錯；只提醒，不動使用者的字體
+font_old=""
+for w in Light Regular Medium Bold; do
+    [ -f "$FONT_DST/NotoSansTC-$w.otf" ] && font_old="${font_old} NotoSansTC-$w.otf"
+done
+if [ -n "$font_old" ]; then
+    echo "  ⚠️  這些舊字體跟新的可變版同名，請到「字體簿」移除：${font_old}"
 fi
 echo
 

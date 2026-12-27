@@ -72,7 +72,7 @@ StreetVoice 街聲名片自動化製作：給簽呈 PDF，做出可以送印的�
 ### 更新（已經裝過的人）
 到 repo 資料夾跑 `git pull`，確認 Node.js 和背景用的瀏覽器裝好。
 - v0.31.0 以後裝的 → 這樣就生效（skill 是捷徑）。
-- 要用 Illustrator 做，而且是 v0.33.0 以前裝的 → 重跑一次 install.sh 裝新字體，再重開 Illustrator。
+- 要用 Illustrator 做，而且是 v0.34.0 以前裝的 → 重跑一次 install.sh 裝新字體，照它的提醒移除同名的舊字體，再重開 Illustrator。
 - 更早裝的、或不確定 → 再重跑一次 install.sh（舊版的捷徑和權限寫法不同）；一樣先照下面第 2 步徵詢授權。
 
 ### 安裝步驟（idempotent，可重複跑）

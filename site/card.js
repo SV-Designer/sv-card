@@ -143,19 +143,19 @@
     let x = await put(it, 320.483, 75.052, 'Regular', 12, 1.81, d.surname);
     x = await put(it, x + 6.25, 75.052, 'Regular', 12, 1.81, d.given);
     await put(it, x + 6.48, 75.052, 'Regular', 7, .089, d.en);
-    await put(it, 331.762, 95.06, 'DemiLight', 6.175, .463, d.title);
-    x = await put(it, 331.762, L.tel, 'DemiLight', 6.019, .543, TEL);
-    if (d.ext) await put(it, x + 1.4, L.tel, 'DemiLight', 6.019, .543, '#' + d.ext);
-    if (d.mobile) await put(it, 331.762, L.mobile, 'DemiLight', 6.019, .543, d.mobile);
-    await put(it, 331.762, L.email, 'DemiLight', 6.019, L.track, d.email);
+    await put(it, 331.762, 95.06, 'Regular', 6.175, .463, d.title);
+    x = await put(it, 331.762, L.tel, 'Regular', 6.019, .543, TEL);
+    if (d.ext) await put(it, x + .84, L.tel, 'Regular', 6.019, .543, '#' + d.ext);
+    if (d.mobile) await put(it, 331.762, L.mobile, 'Regular', 6.019, .543, d.mobile);
+    await put(it, 331.762, L.email, 'Regular', 6.019, L.track, d.email);
     if (d.key === 'tw') for (const c of COMPANIES) {
-      await need('DemiLight', c.name + (c.extra || '')); await need('Light', c.addr);
-      const tail = c.extra ? 4.36 + width(c.extra, 'DemiLight', 5, .375) : 0;
-      x = await put(it, 547.607 - tail - width(c.name, 'DemiLight', 6.5, .487), c.y, 'DemiLight', 6.5, .487, c.name);
-      if (c.extra) await put(it, x + 4.36, c.y, 'DemiLight', 5, .375, c.extra);
+      await need('Regular', c.name + (c.extra || '')); await need('Light', c.addr);
+      const tail = c.extra ? 4.36 + width(c.extra, 'Regular', 5, .375) : 0;
+      x = await put(it, 547.607 - tail - width(c.name, 'Regular', 6.5, .487), c.y, 'Regular', 6.5, .487, c.name);
+      if (c.extra) await put(it, x + 4.36, c.y, 'Regular', 5, .375, c.extra);
       await put(it, 548.008 - width(c.addr, 'Light', 5.5, c.track), c.y + 8.527, 'Light', 5.5, c.track, c.addr);
     }
-    if (d.company) { await need('DemiLight', d.company); await put(it, 547.54 - width(d.company, 'DemiLight', 6.094, .457), 125.35, 'DemiLight', 6.094, .457, d.company); }
+    if (d.company) { await need('Regular', d.company); await put(it, 547.54 - width(d.company, 'Regular', 6.094, .457), 125.35, 'Regular', 6.094, .457, d.company); }
     if (d.qr) {   // 圓點身體＋方形定位眼
       const n = d.qr.length, m = 39.686 / n, X = 321.65, Y = 145.718, eye = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
       d.qr.forEach((row, r) => row.forEach((v, c) => { if (v && !eye(r, c)) it.push({ c: QR, segs: dot(X + (c + .5) * m, Y + (r + .5) * m, m / 2) }); }));
@@ -190,7 +190,7 @@
 
   /* ───────── 字太長的提醒（界線同本機版） ───────── */
   async function tooLong(d) {
-    const out = {}, w = async (s, size, track, font = 'DemiLight') => { await need(font, s); return s ? width(s, font, size, track) + track : 0; };
+    const out = {}, w = async (s, size, track, font = 'Regular') => { await need(font, s); return s ? width(s, font, size, track) + track : 0; };
     if (d.ver === 'classic') {
       const Q = 'Questrial';
       for (const [k, s, x, size, track, font, limit, msg] of [

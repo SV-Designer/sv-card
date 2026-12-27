@@ -4,6 +4,17 @@
 
 版本號採 [Semantic Versioning](https://semver.org/lang/zh-TW/)：MAJOR.MINOR.PATCH。
 
+## [0.34.0] — 2026-12-27
+
+### Changed
+- **7 款模板、名片網站、字體包改用 Noto Sans TC／SC 可變版**。為什麼改：一個檔包含所有粗細，不用再裝一堆分開的字體檔。
+- 電話、Email、職稱、公司名等小字，從 DemiLight 改成 Regular，會稍微粗一點；中子BVI 的地址改成 Light，跟 TW 街聲一致。
+- 字體包拿掉 Noto Sans TC 的 Light、Regular、Medium、Bold 分開版。
+
+### 升級要做的
+- 只用網站的人：不用做任何事。
+- 用 Illustrator 做名片的人：重跑 `install.sh`，照提醒到「字體簿」移除同名的舊字體，再重開 Illustrator。
+
 ## [0.33.0] — 2026-12-27
 
 ### Changed
