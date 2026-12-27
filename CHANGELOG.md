@@ -17,6 +17,7 @@
 
 ### Fixed
 - 字體包說明叫人雙擊不存在的「安裝字體.command」，改成執行 `install.sh`。
+- Rounded Mgen+ 1c 的授權是 SIL OFL 1.1（舊的 1cp 是 Apache 2.0），字體包和網站的授權說明跟著改，拿掉用不到的 Apache 授權文。
 
 ## [0.32.0] — 2026-12-27
 

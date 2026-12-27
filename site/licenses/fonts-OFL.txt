@@ -1,5 +1,7 @@
-Noto Sans TC / SC, Noto Sans CJK TC
-Copyright © 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/).
+Noto Sans TC / SC
+© 2014-2021 Adobe (http://www.adobe.com/).
+Noto Sans CJK TC
+Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/).
 Noto is a trademark of Google Inc.
 
 Questrial
@@ -9,6 +11,11 @@ Questrial is a trademark of Admix Designs (www.admixdesigns.com)
 FakePearl
 Copyright (c) 2020, Chun yu Yao, with Reserved Font Name FakePearl.
 (The outlines in this repository are a Modified Version and are named RoundTC.)
+
+Rounded Mgen+
+[Source Han Sans] Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+[M+ OUTLINE FONTS] Copyright(c) 2015 M+ FONTS PROJECT
+(This repository contains glyph outlines extracted from the font.)
 
 -----------------------------------------------------------
 

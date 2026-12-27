@@ -51,11 +51,10 @@ SV 名片模板字體包
     Noto Sans CJK TC ........ Google（Medium / Regular / DemiLight / Light）
     Questrial ............... Google Fonts
     FakePearl（假粉圓體）.... (c) 2020 Chun yu Yao，Reserved Font Name: FakePearl
+    rounded-mgenplus-1c ..... (c) 2014, 2015 Adobe Systems Incorporated，Reserved Font Name: 'Source'；
+                              (c) 2015 M+ FONTS PROJECT
 
-  【Apache License 2.0】→ 全文見同資料夾 APACHE-2.0.txt
-    rounded-mgenplus-1c ..... (c) 2014 Adobe Systems Incorporated（思源黑體衍生）
-
-  皆可自由使用 / 隨模板一起散布。OFL 1.1 與 Apache 2.0 都要求授權全文隨附，
-  故本資料夾附上 OFL.txt 與 APACHE-2.0.txt，散布時請一併保留。
+  皆可自由使用 / 隨模板一起散布。OFL 1.1 要求授權全文隨附，
+  故本資料夾附上 OFL.txt，散布時請一併保留。
 
   ※ Reserved Font Name：FakePearl 若經修改，改作版不得再使用「FakePearl」這個名稱。
