@@ -107,9 +107,9 @@
   }
   const draw = (t) => (t.job = redraw(t));
   async function redraw(t) {
-    const my = ++t.seq;
+    const my = ++t.seq; t.fail = false;
     if (!VERS[t.f.ver]) { t.shot = null; t.warn = {}; if (t === tab()) { showShot(); showMsgs(); } drawThumb(t); return checkVcard(t); }   // 還沒有模板的版型：不畫圖，免得誤會
-    if (t === tab()) $('img').classList.add('busy');
+    if (t === tab()) { if (!t.shot) showShot(); $('img').classList.add('busy'); }   // 重試時換回「載入中」
     try {
       const j = await (await post('/preview', JSON.stringify(previewFields(t)))).json();
       if (my !== t.seq) return;
@@ -117,7 +117,7 @@
       $('sysMsg').textContent = '';
     } catch (e) {
       if (my !== t.seq) return;
-      $('sysMsg').textContent = e.message;
+      t.fail = true; $('sysMsg').textContent = e.message;
     }
     if (t === tab()) { showShot(); showMsgs(); }
     drawThumb(t);
@@ -165,6 +165,8 @@
   function showShot() {
     const t = tab(), im = $('img');
     if (t.shot) im.src = t.shot; else im.removeAttribute('src');
+    const wait = t.shot ? '' : !VERS[t.f.ver] ? '選好版型就會出現預覽' : t.fail ? '預覽沒載到' : '名片載入中…';
+    if (wait) $('shot').dataset.wait = wait; else delete $('shot').dataset.wait;
     im.classList.remove('busy'); im.classList.toggle('classic', t.f.ver === 'classic');
   }
   let timer = 0;

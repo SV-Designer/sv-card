@@ -8,6 +8,15 @@
 <title>SV Card</title>
 <link rel="icon" href="assets/favicon-card.svg">
 <link rel="stylesheet" href="app.css">
+<!-- 開站一定會用到的字和色表：跟程式同時下載，不用排隊（crossorigin 不能拿掉，拿掉會下載兩次） -->
+<link rel="preload" href="data/font/base.json" as="fetch" crossorigin>
+<link rel="preload" href="data/lut.json" as="fetch" crossorigin>
+<script defer src="colorpicker.js"></script>
+<script defer src="vendor/qrcode.js"></script>
+<script defer src="card.js"></script>
+<script defer src="slip.js"></script>
+<script defer src="api.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
 
@@ -80,7 +89,7 @@
   <section class="preview">
     <div class="pv">
       <div class="pv-head"><b id="pvName"></b><i id="pvType"></i><button type="button" class="icon-dl" id="dl" title="下載這張圖" aria-label="下載這張圖"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button></div>
-      <img id="img" alt="名片預覽">
+      <div class="shot" id="shot" data-wait="名片載入中…"><img id="img" alt="名片預覽"></div>
       <p class="msg err" id="sysMsg" role="alert"></p>
     </div>
     <div class="pv" id="vcBox">
@@ -109,11 +118,5 @@
   </div>
 </div>
 
-<script src="colorpicker.js"></script>
-<script src="vendor/qrcode.js"></script>
-<script src="card.js"></script>
-<script src="slip.js"></script>
-<script src="api.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; }
 .panel { display: grid; gap: 8px; padding: 8px; border-radius: 24px; background: var(--tray); }
 .step { padding: 20px; border-radius: 16px; background: var(--bg); min-width: 0; }
 .step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 17px; line-height: 24px; font-weight: 600; }
-.step h2 b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; line-height: 1; font-weight: 600; }
+.step h2 b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; line-height: 1; font-weight: 600; }
 .step h2 .opt { font-weight: 400; font-size: 13px; color: var(--muted); }
 
 /* 上傳 */
@@ -132,6 +132,11 @@ button { font: inherit; color: inherit; }
 .tab canvas { display: block; width: 120px; height: 72px; border-radius: 8px; background: var(--tray); }
 .pv img { display: block; width: 100%; aspect-ratio: 2528 / 1015; border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); background: var(--tray); transition: opacity .15s; }
 .pv img.busy { opacity: .6; }
+/* 圖還沒好：顯示灰底＋一行字，不讓瀏覽器露出破圖圖示 */
+.shot { position: relative; border-radius: 12px; background: var(--tray); }
+.shot img:not([src]) { visibility: hidden; }
+.shot[data-wait]::after { content: attr(data-wait); position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.pv-head b:empty ~ .icon-dl { visibility: hidden; }   /* 程式還沒跑起來，先不露出下載鈕 */
 
 /* 版型、公司、快速修正的膠囊鈕（數值抄 packerbanner 的 .chips） */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }   /* ，原本 6px */
@@ -166,6 +171,7 @@ button { font: inherit; color: inherit; }
   .preview { position: static; order: -1; }
   .vc-qr { width: 160px; }
 }
+@media (max-width: 480px) { .fixed { padding: 11px 8px; font-size: 14px; } }   /* 手機：公司電話才放得進框 */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* 調色盤（簽呈備註有寫要改底色才出現） */

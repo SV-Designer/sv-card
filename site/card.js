@@ -34,16 +34,14 @@
     return cache.get(path).catch(() => { throw new Error('網路不穩，字型或底圖沒載到，請再試一次'); });
   }
   const BACKUP = { RoundTC: 'Medium', Questrial: 'Regular', Mgen: 'Regular' };   // 這個字型沒有的字，改用 Noto
-  let base = null; const glyph = {};
-  async function need(font, text) {   // 把這串字要用的外框先準備好
-    base = base || await load('font/base.json');
-    const has = base[font], g = glyph[font] = glyph[font] || { ...has.g }, lack = [];
-    for (const ch of new Set(text)) {
-      const cp = ch.codePointAt(0); if (g[cp]) continue;
-      const part = (cp >> 8).toString(16);
-      if (has.parts.includes(part)) Object.assign(g, await load(`font/${font}/${part}.json`));
-      if (!g[cp]) lack.push(ch);
-    }
+  const EARLY = ['Regular', 'Light'];   // 開站就要的字型；其他只有經典復刻款用，選到才下載
+  const base = {}, glyph = {};
+  async function need(font, text) {   // 把這串字要用的外框先準備好；缺的幾段同時下載
+    base[font] = base[font] || (await load(EARLY.includes(font) ? 'font/base.json' : 'font/base-classic.json'))[font];
+    const has = base[font], g = glyph[font] = glyph[font] || { ...has.g }, code = (ch) => ch.codePointAt(0);
+    const miss = [...new Set(text)].filter((ch) => !g[code(ch)]), parts = new Set(miss.map((ch) => (code(ch) >> 8).toString(16)));
+    await Promise.all([...parts].filter((p) => has.parts.includes(p)).map(async (p) => Object.assign(g, await load(`font/${font}/${p}.json`))));
+    const lack = miss.filter((ch) => !g[code(ch)]);
     if (lack.length) {
       if (!BACKUP[font]) throw new Error(`字型裡沒有這個字：${lack.join('、')}`);
       await need(BACKUP[font], lack.join(''));
@@ -136,7 +134,8 @@
   }
   async function normal(d) {   // TW 街聲、中子 BVI、台灣中子
     const L = LAYOUT[d.key], it = [];
-    for (const [c, path, tag] of await load(`art/${d.key}.json`)) {
+    const [art] = await Promise.all([load(`art/${d.key}.json`), need('Regular', d.surname + d.given + d.en + d.title + d.email + d.mobile + d.ext)]);   // 底圖和字同時下載
+    for (const [c, path, tag] of art) {
       if (tag === 'logo' && d.noLogo) continue;
       it.push({ c: tag === 'base' && d.color ? d.color : c, segs: parse(path) });
     }
@@ -168,6 +167,7 @@
   }
   async function classic(d) {   // 經典復刻款：沒有底圖。換底色 → 字和直條翻白，只有直排公司英文用底色
     const ground = d.color || WHITE, ink = d.color ? WHITE : [0, 0, 0, 50], bar = d.color ? WHITE : [0, 0, 0, 100], Q = 'Questrial', M = 'Mgen';
+    await Promise.all([need('Medium', d.title), need('RoundTC', d.surname + d.given), need(Q, d.en + d.title_en + d.email + d.mobile + d.ext)]);   // 字同時下載
     const it = [{ c: ground, segs: rect(59.594, 39.685, 260.787, 147.402) }, { c: ground, segs: rect(359.934, 39.685, 260.787, 147.402) }, { c: bar, segs: rect(293.047, 39.685, 12.732, 147.402) }];
     const t = (x, y, font, size, track, s, stroke = 0) => put(it, x, y, font, size, track, s, ink, { stroke });
     await put(it, 302.229, 170.68, Q, 8.768, .135, d.company_en, ground, { stroke: .5, up: true });
